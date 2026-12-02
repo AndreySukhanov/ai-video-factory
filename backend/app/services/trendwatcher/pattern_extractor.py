@@ -98,7 +98,10 @@ def download_video(url: str, out_dir: str) -> Optional[str]:
     out_template = os.path.join(out_dir, "video.%(ext)s")
     try:
         subprocess.run(
-            ["yt-dlp", "-f", "b", "-o", out_template, "--no-warnings", "--no-playlist", url],
+            # Shorts are served as separate video/audio streams now, so plain "b" finds nothing.
+            # Keyframes need video only. YouTube also needs a JS runtime: node is used if present.
+            ["yt-dlp", "--js-runtimes", "node", "-f", "bv*[height<=720]/b", "-o", out_template,
+             "--no-warnings", "--no-playlist", url],
             capture_output=True, check=True, timeout=180,
         )
     except (subprocess.CalledProcessError, FileNotFoundError, subprocess.TimeoutExpired) as e:
