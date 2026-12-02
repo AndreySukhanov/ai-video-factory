@@ -140,6 +140,7 @@ Thumbs.db
 
 # Generated files
 *.mp4
+!assets/demo/*.mp4
 *.webm
 *.avi
 *.mov

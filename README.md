@@ -6,7 +6,7 @@
 
 ### The viral-video intelligence platform that turns worldwide trends into publish-ready video series.
 
-**Not "another AI video generator."** AI Video Factory continuously watches what's going viral across YouTube, TikTok, Instagram and Google Trends worldwide, **decodes *why* it works** — hook, narrative, emotion, characters — and turns those exact patterns into complete, consistent-character video series. Then it publishes them for you.
+**Not "another AI video generator."** AI Video Factory continuously watches what's going viral across YouTube, TikTok and Instagram worldwide, **decodes *why* it works** — hook, narrative, emotion, characters — and turns those exact patterns into complete, consistent-character video series. Then it publishes them for you.
 
 **Trend intelligence → viral pattern → script → storyboard → video series → YouTube. One pipeline. No human in the loop.**
 
@@ -17,9 +17,27 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 [![License](https://img.shields.io/badge/license-Source--Available-blue)](LICENSE)
 
-[Quick Start](#-quick-start) · [Trend Intelligence](#-trend-intelligence--the-part-nobody-else-has) · [How It Works](#️-how-it-works) · [Features](#-features) · [Supported Models](#-supported-models) · [Roadmap](#-roadmap)
+[See it work](#-see-it-work) · [Quick Start](#-quick-start) · [Trend Intelligence](#-trend-intelligence--the-part-nobody-else-has) · [How It Works](#️-how-it-works) · [Features](#-features) · [Supported Models](#-supported-models) · [Roadmap](#-roadmap)
 
 </div>
+
+---
+
+## 🎬 See it work
+
+<div align="center">
+
+<a href="assets/demo/trailer.mp4"><img src="assets/demo/trailer.gif" alt="AI Video Factory demo: a viral short decoded and turned into a new original series" width="320"/></a>
+
+</div>
+
+**One viral short in. A new original series out.** The input: a 26-second AI cartoon with **701M views — ×449 its channel's subscribers**. AI Video Factory downloads it, reads 6 keyframes plus the captions, and decodes why it works: a problem stated in the first 3 seconds, six escalating beats, a comic twist at the end. Then it writes the same formula for a hero of your own — *Killa and the Woolly Llama* — and keeps one character card in every prompt, so the girl, her poncho and her llama stay the same in every episode.
+
+<img src="assets/demo/before_after.png" alt="Before: a viral short and its decoded pattern. After: six frames of a new series with one consistent character" width="100%"/>
+
+<sub>The six storyboard frames are rendered from the series prompts the platform writes (anchor + character card + beat); in the full pipeline the same prompts go to the video models. ▶ [Watch the 27-second trailer (MP4)](assets/demo/trailer.mp4)</sub>
+
+**Not a copy of a hit. Its formula, with your own hero.**
 
 ---
 
@@ -37,7 +55,7 @@ That's what this platform does.
 
 AI Video Factory doesn't wait for your prompt. It runs a **worldwide viral-content radar**:
 
-- **4 live trend sources** — Google Trends (any region), YouTube Data API, TikTok and Instagram Reels scraping — polled on a schedule, per niche, per keyword, per country.
+- **3 live trend sources** — YouTube Data API, TikTok and Instagram Reels scraping — polled on a schedule, per niche, per keyword, per country.
 - **Virality analytics, not view counts** — every video gets a **viral coefficient** (views relative to channel size) and **anomaly detection** flags breakout content *while it's still breaking out*.
 - **Multimodal pattern extraction** — for any viral video, the platform downloads it (`yt-dlp`), cuts 6 keyframes (`ffmpeg`), and feeds **actual frames + transcript** to a vision LLM. It doesn't guess from the title — it *watches the video* and returns a structured, reusable pattern: character card, hook type, story beats, pacing, CTA, on-screen text.
 - **A taxonomy of 12 proven hook types** (POV, cliffhanger, curiosity gap, shocking stat, pattern interrupt…) plus narrative structures ("Hook → Conflict → Twist → CTA") extracted from real winners and applied to your scripts.
@@ -66,7 +84,7 @@ The output isn't inspiration. It's a **generation brief** the rest of the pipeli
 
 ```mermaid
 flowchart LR
-    A[📡 Trend Radar<br/>Google · YouTube · TikTok · Instagram<br/>viral coefficient + anomaly detection] --> B[🔍 Pattern Extraction<br/>yt-dlp + keyframes + vision LLM]
+    A[📡 Trend Radar<br/>YouTube · TikTok · Instagram<br/>viral coefficient + anomaly detection] --> B[🔍 Pattern Extraction<br/>yt-dlp + keyframes + vision LLM]
     B --> C[✍️ Multi-Agent Scripting<br/>Story → Episodes → Shot Prompts → QA]
     C --> D[🎨 Storyboard<br/>fixed-seed keyframes]
     D --> E[🎥 Video Generation<br/>9 providers · auto-fallback<br/>i2v frame chaining]
@@ -88,10 +106,10 @@ flowchart LR
   │  ┌──────────────┐    ┌──────────────────────────────┐   │
   │  │ Trend Radar  │───▸│  AI Orchestrator             │   │
   │  │              │    │                              │   │
-  │  │ Google RSS   │    │  ┌─────────┐  ┌─────────┐    │   │
-  │  │ YouTube API  │    │  │  Story  │─▸│ Episode │    │   │
-  │  │ TikTok scr.  │    │  │  Agent  │  │  Agent  │    │   │
-  │  │ IG Reels     │    │  └─────────┘  └────┬────┘    │   │
+  │  │ YouTube API  │    │  ┌─────────┐  ┌─────────┐    │   │
+  │  │ TikTok scr.  │    │  │  Story  │─▸│ Episode │    │   │
+  │  │ IG Reels     │    │  │  Agent  │  │  Agent  │    │   │
+  │  │              │    │  └─────────┘  └────┬────┘    │   │
   │  └──────────────┘    │                    ▼         │   │
   │                      │  ┌─────────┐  ┌─────────┐    │   │
   │                      │  │ Quality │◂─│  Shot   │    │   │
@@ -130,7 +148,7 @@ flowchart LR
 
 | | Feature | How it works |
 |---|---|---|
-| 📡 | **Worldwide trend radar** | 4 sources (Google Trends, YouTube, TikTok, Instagram), any region, per-niche keyword packs, scheduled auto-fetch |
+| 📡 | **Worldwide trend radar** | 3 sources (YouTube, TikTok, Instagram), any region, per-niche keyword packs, scheduled auto-fetch |
 | 📈 | **Virality analytics** | Viral coefficient (views vs channel size), anomaly detection for breakout content, favorites, keyword filters |
 | 🔍 | **Multimodal pattern extraction** | Downloads the viral video, cuts 6 keyframes, feeds frames + transcript to a vision LLM → structured, reusable brief |
 | 🧠 | **12 hook types + narrative structures** | Extracted from real viral winners, applied to every generated script |
@@ -223,7 +241,7 @@ New provider = one class implementing `video_provider_base.py`. PRs welcome.
 
 | Method | Endpoint | Purpose |
 |---|---|---|
-| `GET` | `/api/v1/trends/` | Trending videos worldwide (Google + YouTube + TikTok + IG) |
+| `GET` | `/api/v1/trends/` | Trending videos worldwide (YouTube + TikTok + IG) |
 | `POST` | `/api/v1/trends/fetch` | Refresh the trend radar for a region/niche |
 | `POST` | `/api/v1/trends/{id}/clone-brief` | Multimodal extraction → structured generation brief |
 | `POST` | `/api/v1/episodes/generate` | Generate one episode (t2v or i2v) |
