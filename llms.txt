@@ -1,0 +1,23 @@
+# AI Video Factory
+
+> Self-hosted viral-video intelligence platform: finds trending shorts on YouTube, TikTok and Instagram, decodes why they go viral from real keyframes with vision LLMs, and turns the pattern into a consistent-character AI video series for YouTube Shorts and faceless channels. Ships with an MCP server for Claude, Cursor and any MCP client.
+
+- Trend radar: YouTube Data API, TikTok and Instagram Reels; viral coefficient = views / channel subscribers; anomaly detection for breakout videos.
+- Pattern extraction: yt-dlp download, 6 ffmpeg keyframes plus captions, a vision LLM returns hook, story beats, characters, title formula, visual style and CTA; every analysis states its evidence basis.
+- Series generation: character card in every prompt, fixed-seed storyboard keyframes, image-to-video frame chaining; 9 video/image providers (Veo 3.1, Seedance 2.0, MiniMax Hailuo, Kling, Pika, WaveSpeed, Flux, Nano Banana, Seedream) with automatic fallback.
+- Post-production and publishing: ElevenLabs or free Edge TTS with word timings, FFmpeg captions and stitching, VLM-based QA, review queue and YouTube OAuth auto-publish.
+- MCP server (mcp/): search_viral_shorts, fetch_viral_video, new_series_brief, render_storyboard; search and analysis need no API keys; install with `uvx --from "git+https://github.com/AndreySukhanov/ai-video-factory#subdirectory=mcp" ai-video-factory-mcp`.
+- Stack: FastAPI, Next.js 16, Redis + RQ, Docker Compose. License: Source-Available (free to read, run and learn from; commercial use needs written permission).
+
+## Docs
+
+- [README](https://github.com/AndreySukhanov/ai-video-factory/blob/main/README.md): overview, demo, quick start, features, FAQ
+- [MCP server](https://github.com/AndreySukhanov/ai-video-factory/blob/main/mcp/README.md): tools, install, settings, privacy
+- [Demo](https://github.com/AndreySukhanov/ai-video-factory#-see-it-work): a viral short decoded and turned into a new series, with a trailer
+
+## Optional
+
+- [Quick start](https://github.com/AndreySukhanov/ai-video-factory#-quick-start): Docker Compose setup with two API keys
+- [Supported models](https://github.com/AndreySukhanov/ai-video-factory#-supported-models)
+- [License](https://github.com/AndreySukhanov/ai-video-factory/blob/main/LICENSE)
+- [Contributing](https://github.com/AndreySukhanov/ai-video-factory/blob/main/CONTRIBUTING.md)

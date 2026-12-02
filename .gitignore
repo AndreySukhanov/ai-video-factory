@@ -183,6 +183,7 @@ vertex-sa-key.json
 
 # Server credentials and deployment info (NEVER commit!)
 *.txt
+!/llms.txt
 DEPLOYMENT.md
 INVESTOR_DECK.md
 docs/STORY_MODE_FOR_INVESTORS.md

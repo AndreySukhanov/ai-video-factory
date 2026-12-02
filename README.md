@@ -6,6 +6,8 @@
 
 ### The viral-video intelligence platform that turns worldwide trends into publish-ready video series.
 
+**AI Video Factory is a self-hosted viral-video intelligence platform**: it finds trending shorts on YouTube, TikTok and Instagram, decodes why they go viral from real keyframes with vision LLMs, and turns the pattern into a consistent-character AI video series for YouTube Shorts and faceless channels. It ships with an MCP server for Claude, Cursor and any MCP client.
+
 **Not "another AI video generator."** AI Video Factory continuously watches what's going viral across YouTube, TikTok and Instagram worldwide, **decodes *why* it works** — hook, narrative, emotion, characters — and turns those exact patterns into complete, consistent-character video series. Then it publishes them for you.
 
 **Trend intelligence → viral pattern → script → storyboard → video series → YouTube. One pipeline. No human in the loop.**
@@ -17,7 +19,7 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 [![License](https://img.shields.io/badge/license-Source--Available-blue)](LICENSE)
 
-[See it work](#-see-it-work) · [Quick Start](#-quick-start) · [MCP server](#-mcp-server) · [Trend Intelligence](#-trend-intelligence--the-part-nobody-else-has) · [How It Works](#️-how-it-works) · [Features](#-features) · [Supported Models](#-supported-models) · [Roadmap](#-roadmap)
+[See it work](#-see-it-work) · [Quick Start](#-quick-start) · [MCP server](#-mcp-server) · [Trend Intelligence](#-trend-intelligence--the-part-nobody-else-has) · [How It Works](#️-how-it-works) · [Features](#-features) · [Supported Models](#-supported-models) · [FAQ](#-faq) · [Roadmap](#-roadmap)
 
 </div>
 
@@ -347,6 +349,39 @@ Full template: `backend/.env.example`
 - [ ] **One-click cloud deploy** — Railway / Fly.io / DO templates
 
 Vote with 👍 on [issues](https://github.com/AndreySukhanov/ai-video-factory/issues), or open a new one.
+
+---
+
+## ❓ FAQ
+
+### How do I find viral YouTube Shorts in my niche?
+Ask the [MCP server](#-mcp-server): `search_viral_shorts` ranks short videos for any topic by **viral coefficient** (views ÷ channel subscribers), no API key needed. The full platform runs the same radar on a schedule across YouTube, TikTok and Instagram with anomaly detection.
+
+### How does it know *why* a video went viral?
+It downloads the video, cuts 6 keyframes and reads the captions, then a vision LLM returns a structured pattern: hook, story beats with timing and emotion, characters, title formula, visual style, CTA. Every analysis states what it was based on — frames, captions or metadata only — so a story is never guessed from the title.
+
+### Can it make an AI video series with the same character in every episode?
+Yes. A character card goes into every prompt, the storyboard uses fixed-seed keyframes, and video generation chains frames image-to-video. The [demo](#-see-it-work) shows one hero across six episodes.
+
+### Is there an MCP server for viral video analysis?
+Yes — [`mcp/`](mcp/README.md): four tools for Claude Code, Claude Desktop, Cursor and any MCP client, installed with one `uvx` command. Search and analysis need no API keys; storyboard rendering uses an OpenRouter key.
+
+### Does it copy other people's videos?
+No. It extracts the structure that made a video work and rewrites it for a new hero, setting and story; the brief forbids reusing the original's names, characters, items and catchphrases.
+
+### Which AI video models does it support?
+Veo 3.1, Seedance 2.0, MiniMax Hailuo, Kling, Pika, WaveSpeed, plus Flux, Nano Banana and Seedream for images — routed at runtime with automatic fallback. See [Supported Models](#-supported-models).
+
+### Do I need API keys?
+For the MCP server's search and analysis — none. For the full platform — two: any LLM (OpenRouter, Anthropic or OpenAI) and one video provider. More keys unlock more providers; TTS works free with Edge TTS.
+
+### Can it publish to YouTube automatically?
+Yes: a review queue (approve, reject, schedule) and YouTube OAuth upload with encrypted tokens and quota tracking.
+
+### What does it cost?
+The software is self-hosted; you pay the model providers you choose. A storyboard frame through OpenRouter is about $0.04; video costs depend on the provider and clip length.
+
+**Every answer above is a feature you can run today.**
 
 ---
 
