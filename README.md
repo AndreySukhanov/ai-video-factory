@@ -17,7 +17,7 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)](CONTRIBUTING.md)
 [![License](https://img.shields.io/badge/license-Source--Available-blue)](LICENSE)
 
-[See it work](#-see-it-work) · [Quick Start](#-quick-start) · [Trend Intelligence](#-trend-intelligence--the-part-nobody-else-has) · [How It Works](#️-how-it-works) · [Features](#-features) · [Supported Models](#-supported-models) · [Roadmap](#-roadmap)
+[See it work](#-see-it-work) · [Quick Start](#-quick-start) · [MCP server](#-mcp-server) · [Trend Intelligence](#-trend-intelligence--the-part-nobody-else-has) · [How It Works](#️-how-it-works) · [Features](#-features) · [Supported Models](#-supported-models) · [Roadmap](#-roadmap)
 
 </div>
 
@@ -190,6 +190,27 @@ docker compose up -d --build
 
 ---
 
+## 🔌 MCP server
+
+Don't need the whole factory? The trend-intelligence core also ships as a **lightweight MCP server** for Claude Code, Claude Desktop, Cursor and any MCP client — no Docker, no backend, **no API keys for search and analysis**. Your assistant gets four tools:
+
+| Tool | What it does |
+|---|---|
+| `search_viral_shorts` | Shorts for a topic, ranked by **viral coefficient** (views ÷ subscribers) |
+| `fetch_viral_video` | Views, subscribers, timestamped captions and **6 real keyframes** of one video, plus the decode schema |
+| `new_series_brief` | Rewrites the decoded pattern as a **new original series** with a character card for consistency |
+| `render_storyboard` | 9:16 frames with one consistent hero (OpenRouter key, ~$0.04 per frame) |
+
+```bash
+claude mcp add ai-video-factory -- uvx --from "git+https://github.com/AndreySukhanov/ai-video-factory#subdirectory=mcp" ai-video-factory-mcp
+```
+
+Setup for other clients, settings and privacy: [`mcp/README.md`](mcp/README.md).
+
+**Ask "find this month's viral AI cartoons and decode the best one" — and get frames, numbers and a formula, not a guess.**
+
+---
+
 ## 🎬 Use Cases
 
 ### Clone a breakout TikTok — before the trend peaks
@@ -279,11 +300,13 @@ ai-video-factory/
 │       │   └── agents/               # Story, Episode, ShotPrompt, QualityChecker, Softener
 │       ├── media/                    # Video / image / TTS providers (one base class)
 │       ├── services/
-│       │   ├── trendwatcher/         # Trend radar: 4 sources + pattern extractor + niches
+│       │   ├── trendwatcher/         # Trend radar: 3 sources + pattern extractor + niches
 │       │   ├── episode_generation_service.py  # Generation flow (routing, fallback, chaining)
 │       │   └── generation_service.py # Job orchestration (Redis + RQ)
 │       ├── models/                   # SQLAlchemy models
 │       └── main.py                   # FastAPI app + startup migrations
+│
+├── mcp/                              # Standalone MCP server (pip/uvx): search, keyframes, series, storyboard
 │
 └── docker-compose.yml                # Redis + Backend + Worker + Frontend
 ```

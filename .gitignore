@@ -160,6 +160,7 @@ logs/
 test_video.mp4
 test_*.mp4
 test_*.py
+!mcp/tests/test_*.py
 backend/test_*.py
 
 # SQLite

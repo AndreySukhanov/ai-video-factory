@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ai-video-factory-mcp"
+version = "0.1.0"
+description = "MCP server for viral short videos: find what is going viral, see why it works from real keyframes, and turn the pattern into a new original series with one consistent character."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "LicenseRef-Source-Available"
+license-files = ["LICENSE"]
+authors = [{ name = "Andrey Sukhanov", email = "avsukhanov21@gmail.com" }]
+keywords = ["mcp", "mcp-server", "youtube-shorts", "viral-video", "content-creator", "faceless-channel", "storyboard", "ai-video"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Multimedia :: Video",
+]
+# mcp stays on 1.x: the 2.x line renamed FastMCP and changed the server API.
+dependencies = [
+    "mcp>=1.12,<2",
+    "yt-dlp>=2025.1.1",
+    "youtube-transcript-api>=1.0",
+    "imageio-ffmpeg>=0.5",
+    "pillow>=10",
+]
+
+[project.urls]
+Homepage = "https://github.com/AndreySukhanov/ai-video-factory"
+
+[project.scripts]
+ai-video-factory-mcp = "avf_mcp.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
